@@ -67,9 +67,19 @@ Historial: 13 nov 2026, primera actualización con este proceso (`lecturas-2026-
 
 Agrega una fila en `rows` con el orden `[marca, creador, red, enlace, métricas, etiqueta, nota, valor]`. `valor` es opcional: solo va cuando la salida no cuesta el valor general (`fee`). Si el enlace todavía no llega, usa `null` en enlace y métricas: la salida cuenta en la inversión y aparece como "aún no tiene enlace".
 
-Base del cliente del 26 de noviembre de 2026 más @juanessanchezp (Atún P.A.N, 30 nov; no está en la hoja, valor de $7.425.000 confirmado por Kevin): 64 salidas pagas y 3 réplicas sin presupuesto (nota "réplica"), 67 salidas en total. No hay enlaces pendientes. Donkat y Donkat Feria van en pestañas separadas (marcas `DK` y `DKF`).
+Base del cliente del 26 de noviembre de 2026: 63 salidas de UGC con valor y 3 réplicas sin valor (nota "réplica"). Aparte está la campaña paga de @juanessanchezp (Atún P.A.N, publicada el 12 nov; no está en la hoja, valor de $7.425.000 confirmado por Kevin). No hay enlaces pendientes. Donkat y Donkat Feria van en pestañas separadas (marcas `DK` y `DKF`).
 
-Los conteos se muestran siempre en este orden (Kevin, 30 nov): **creadores, salidas pagas, salidas totales**.
+Los conteos se muestran en este orden: **creadores, salidas**. Con las réplicas aparte, "salidas pagas" y "salidas totales" darían el mismo número en UGC.
+
+## Tres frentes: UGC, réplicas y campaña paga (Kevin, 30 nov 2026)
+
+Son estrategias diferentes: **cada una tiene sus propias cifras y nunca se suman**. El Resumen las muestra lado a lado y con una sección para cada una; Réplicas y Campaña paga también tienen pestaña.
+
+- **UGC:** filas de `rows` sin la nota "réplica". Las pestañas de marca muestran solo UGC.
+- **Réplicas:** siguen en `rows` con la nota "réplica"; la página las aparta sola. No tienen valor, así que no se calculan sus costos.
+- **Campaña paga:** va en `paga` (`rows` y `conv`), fuera de las `rows` y el `conv` de UGC. Las filas usan el mismo formato, así que `actualizar_cifras.py` también las actualiza. `leido` es la fecha de su última lectura manual; cuando `corte` es igual o más reciente, la página muestra `corte`. Por eso, cada lectura debe incluir esta publicación.
+- **Comentarios:** los de la campaña paga están aparte. Los de UGC y réplicas están juntos (353; 151 en Atún P.A.N), porque no se guardó el tono por publicación. El reporte lo aclara: no repartirlos con estimaciones.
+- **OptiPlex:** antes de volver a encender la corrida, comprobar que `lista.py` y `validar_corrida.py` incluyan también las publicaciones de `paga.rows`.
 
 ## Corrida automática (desde el 14 de noviembre de 2026)
 
