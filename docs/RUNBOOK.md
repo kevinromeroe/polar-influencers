@@ -65,9 +65,11 @@ Historial: 13 nov 2026, primera actualización con este proceso (`lecturas-2026-
 
 ## Agregar una salida
 
-Agrega una fila en `rows` con el orden `[marca, creador, red, enlace, métricas, etiqueta, nota]`. Si el enlace todavía no llega, usa `null` en enlace y métricas: la salida cuenta en la inversión y aparece como "aún no tiene enlace".
+Agrega una fila en `rows` con el orden `[marca, creador, red, enlace, métricas, etiqueta, nota, valor]`. `valor` es opcional: solo va cuando la salida no cuesta el valor general (`fee`). Si el enlace todavía no llega, usa `null` en enlace y métricas: la salida cuenta en la inversión y aparece como "aún no tiene enlace".
 
-Base del cliente del 26 de noviembre de 2026: 63 salidas pagadas y 3 réplicas sin costo (nota "réplica"). Pendiente: @kte_kathe (Donkat), cuyo enlace es un perfil y no una publicación. Donkat y Donkat Feria van en pestañas separadas (marcas `DK` y `DKF`).
+Base del cliente del 26 de noviembre de 2026 más @juanessanchezp (Atún P.A.N, 30 nov; no está en la hoja, valor de $7.425.000 confirmado por Kevin): 64 salidas pagas y 3 réplicas sin presupuesto (nota "réplica"), 67 salidas en total. No hay enlaces pendientes. Donkat y Donkat Feria van en pestañas separadas (marcas `DK` y `DKF`).
+
+Los conteos se muestran siempre en este orden (Kevin, 30 nov): **creadores, salidas pagas, salidas totales**.
 
 ## Corrida automática (desde el 14 de noviembre de 2026)
 

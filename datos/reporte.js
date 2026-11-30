@@ -1,6 +1,7 @@
 // Datos del reporte de influencers de Alimentos Polar (Felipe Agency).
 // Lo único que cambia en cada actualización es este archivo.
-// rows: [marca, creador, red, enlace|null, métricas {v reproducciones, l me gusta, c comentarios, s compartidos, g guardados, hl me gusta ocultos}, etiqueta, nota]
+// rows: [marca, creador, red, enlace|null, métricas {v reproducciones, l me gusta, c comentarios, s compartidos, g guardados, hl me gusta ocultos}, etiqueta, nota, valor]
+// valor (opcional): el de esa salida cuando no es el general (`fee`).
 // nota "réplica": el mismo contenido publicado en otra red, sin pago adicional.
 // Instagram: ig_play_count con sesión (sin reproducciones de Facebook). TikTok: estadísticas públicas del video.
 window.REPORTE={
@@ -32,6 +33,7 @@ rows:[
  ["PAN","punto_de_sal_","ig","https://www.instagram.com/p/Df2ZxIsIo2j/",{v:6183,l:124,c:3,s:17},"",""],
  ["PAN","punto_de_sal_","tt","https://www.tiktok.com/@nathalia_daniel_contdigi/video/7709184160006442258",{v:2592,l:94,c:0,s:4,g:23},"","réplica"],
  ["PAN","cocinaconkarina_","ig","https://www.instagram.com/p/DgBMDkiJh89/",{v:10731,l:325,c:39,s:21},"",""],
+ ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:255200,l:6378,c:22,s:4627,g:5325},"","",7425000],
  ["BM","nanienlacocina_","tt","https://www.tiktok.com/@nanienlacocina_/video/7704345578225847570",{v:29200,l:930,c:11,s:133,g:291},"",""],
  ["BM","michellperaltag","tt","https://www.tiktok.com/@michellperaltag/video/7704386483536284946",{v:828,l:39,c:3,s:2,g:3},"",""],
  ["BM","lauracamilacri","tt","https://www.tiktok.com/@lauracamilacri/video/7704370502625692948",{v:850,l:45,c:10,s:7,g:3},"",""],
@@ -50,7 +52,7 @@ rows:[
  ["DK","simba.the.siberian","tt","https://www.tiktok.com/@simba.the.siberian/video/7700318362315918599",{v:951,l:35,c:1,s:0,g:2},"",""],
  ["DK","storino___","tt","https://www.tiktok.com/@storino___/video/7709275159722560788",{v:561,l:67,c:5,s:0,g:6},"",""],
  ["DK","nicolesgr16","ig","https://www.instagram.com/p/DekGv8nNWqQ/",{v:1074,l:38,c:3,s:1},"",""],
- ["DK","kte_kathe","ig",null,null,"",""],
+ ["DK","kte_kathe","ig","https://www.instagram.com/p/DgL-v68RTsc/",{v:1363,l:52,c:4,s:1},"",""],
  ["DKF","marialetorresp","ig","https://www.instagram.com/p/Dfkbrz3oyTr/",{v:680,l:25,c:3,s:1},"feria",""],
  ["DKF","gkronitos","ig","https://www.instagram.com/p/DfdHL5YO1x-/",{v:413,l:31,c:2,s:4},"feria",""],
  ["DKF","nataliacarolinahh","ig","https://www.instagram.com/p/DfVfROPh8YP/",{v:1709,l:42,c:0,s:0},"feria",""],
@@ -76,18 +78,18 @@ rows:[
  ["HP","julianaav28","ig","https://www.instagram.com/p/DgF9md2A6O_/",{v:1805,l:66,c:4,s:3},"",""]
 ],
 conv:{
- all:{n:350,src:"Instagram y TikTok",pos:293,neu:56,neg:1,themes:[["Antojo: «se ve delicioso»",95],["Elogios al creador o a sus mascotas",68],["Dicen que van a preparar, comprar o probar",37],["Nombran la marca o el producto",27],["Lo ven saludable, práctico o económico",20],["Comentan «Atún» para recibir la receta",18],["Quieren ir a la Feria Velú",11],["Preguntan dónde comprar o el precio",6],["Descubren que P.A.N vende atún",5]],
+ all:{n:371,src:"Instagram y TikTok",pos:304,neu:62,neg:5,themes:[["Antojo: «se ve delicioso»",100],["Elogios al creador o a sus mascotas",69],["Dicen que van a preparar, comprar o probar",37],["Nombran la marca o el producto",28],["Lo ven saludable, práctico o económico",20],["Comentan «Atún» para recibir la receta",18],["Quieren ir a la Feria Velú",11],["Preguntan dónde comprar o el precio",6],["Descubren que P.A.N vende atún",6],["Critican que la receta se llame «ceviche»",3]],
   quotes:[["Yo tampoco sabía que la marca tenía atún","Atún P.A.N, Instagram"],["Ya sé que haré de cena hoy, iré por las pastas","Buena Mesa, Instagram"],["Esta noche lo voy a hacer, gracias por el dato","Quaker, Instagram"]],
-  find:"<b>La conversación es 83,7 % positiva y solo hay 1 comentario crítico en 350.</b> 37 personas dicen que van a preparar, comprar o probar el producto, y 18 comentaron «Atún» para recibir la receta. Aun así, solo 27 comentarios nombran la marca: el público recuerda la receta y al creador antes que la marca."},
- PAN:{n:151,src:"Instagram y TikTok",pos:121,neu:30,neg:0,themes:[["Antojo: «se ve delicioso»",62],["Comentan «Atún» para recibir la receta",18],["Lo ven saludable, práctico o económico",15],["Dicen que van a preparar la receta",11],["Nombran la marca o el producto",8],["Descubren que P.A.N vende atún",5],["Preguntan el precio",1]],
+  find:"<b>La conversación es 81,9 % positiva y hay 5 comentarios críticos en 371.</b> 37 personas dicen que van a preparar, comprar o probar el producto, y 18 comentaron «Atún» para recibir la receta. Aun así, solo 28 comentarios nombran la marca: el público recuerda la receta y al creador antes que la marca."},
+ PAN:{n:169,src:"Instagram y TikTok",pos:131,neu:34,neg:4,themes:[["Antojo: «se ve delicioso»",67],["Comentan «Atún» para recibir la receta",18],["Lo ven saludable, práctico o económico",15],["Dicen que van a preparar la receta",11],["Nombran la marca o el producto",9],["Descubren que P.A.N vende atún",6],["Critican que la receta se llame «ceviche»",3],["Preguntan el precio",1]],
   quotes:[["Yo tampoco sabía que la marca tenía atún","Instagram, tostadas de atún"],["Amé esta receta porque me encanta esa marca de atún","TikTok, arepa con atún"],["¿De la marca PAN o PAM?","Instagram, tostadas de atún"]],
-  find:"<b>El reel de @cocinaconkarina_ consiguió 18 pedidos de receta</b> (comentarios con la palabra «Atún»), la mecánica de conversación más efectiva de la campaña. 5 personas se enteraron por estas publicaciones de que P.A.N vende atún, y una pregunta si es «PAN o PAM»: la marca todavía no se reconoce en la categoría."},
+  find:"<b>El reel de @cocinaconkarina_ consiguió 18 pedidos de receta</b> (comentarios con la palabra «Atún»), la mecánica de conversación más efectiva de la campaña. 6 personas se enteraron por estas publicaciones de que P.A.N vende atún, y una pregunta si es «PAN o PAM»: la marca todavía no se reconoce en la categoría. Los 4 comentarios críticos están en el video de @juanessanchezp: 3 cuestionan que la receta se llame «ceviche» y 1 se burla del plato. Ninguno critica el producto."},
  BM:{n:29,src:"Instagram y TikTok",pos:28,neu:1,neg:0,themes:[["Antojo: «se ve delicioso»",11],["Lo ven práctico o económico",5],["Dicen que van a preparar la receta",3],["Nombran la marca o el producto",2],["Preguntan dónde comprarlo",1]],
   quotes:[["Ya sé que haré de cena hoy, iré por las pastas","Instagram, pasta"],["Me solucionaste el almuerzo de hoy","Instagram, pasta"],["¿Dónde puedo conseguir el fideo Buena Mesa?","TikTok, arroz con queso"]],
-  find:"<b>El reel nuevo de @juan23c_ convierte en intención:</b> 3 de sus 11 comentarios dicen que van a preparar la receta ese mismo día, y uno va a comprar las pastas. Buena Mesa es la marca con la conversación más positiva: 28 de 29 comentarios."},
- DK:{n:38,src:"Instagram y TikTok",pos:31,neu:6,neg:1,themes:[["Elogios al creador o a sus gatos",22],["Nombran la marca o el producto",3],["Dicen que van a comprar o probar",3],["Antojo",2],["Preguntan dónde comprar",1]],
-  quotes:[["Don Kat snack cremoso es lo que siempre elige mi gato","Instagram, reel de producto"],["Salvador también es loco con los cremosos","TikTok, rutina de noche"],["A Vainilla no le gustó, jajaja","TikTok, el único comentario crítico"]],
-  find:"<b>El contenido de producto genera cariño por las mascotas más que conversación de marca:</b> 22 de 38 comentarios elogian a los gatos y solo 3 nombran Donkat. El único comentario crítico de toda la campaña está aquí: una gata a la que no le gustó el snack."},
+  find:"<b>El reel nuevo de @juan23c_ convierte en intención:</b> 3 de sus 11 comentarios dicen que van a preparar la receta ese mismo día, y uno va a comprar las pastas. 28 de sus 29 comentarios son positivos, la proporción más alta entre las marcas con más de 10 comentarios."},
+ DK:{n:41,src:"Instagram y TikTok",pos:32,neu:8,neg:1,themes:[["Elogios al creador o a sus gatos",23],["Nombran la marca o el producto",3],["Dicen que van a comprar o probar",3],["Antojo",2],["Preguntan dónde comprar",1]],
+  quotes:[["Don Kat snack cremoso es lo que siempre elige mi gato","Instagram, reel de producto"],["Salvador también es loco con los cremosos","TikTok, rutina de noche"],["A Vainilla no le gustó, jajaja","TikTok, el único comentario crítico de Donkat"]],
+  find:"<b>El contenido de producto genera cariño por las mascotas más que conversación de marca:</b> 23 de 41 comentarios elogian a los gatos y solo 3 nombran Donkat. El único comentario crítico de Donkat es el de una gata a la que no le gustó el snack."},
  DKF:{n:87,src:"Instagram y TikTok",pos:76,neu:11,neg:0,themes:[["Elogios a las mascotas del creador",45],["Dicen que van a comprar, probar o ir a la feria",18],["Nombran la marca o dicen que sus gatos la aman",11],["Hablan de la Feria Velú",11],["Antojo",4],["Lamentan que no se venda en su país",1]],
   quotes:[["Epaaa, lo conseguiré para que mis michis lo aprueben","Instagram, Feria Velú"],["Wow, no sabía que estaba esta feria, gracias por la información","Instagram, Feria Velú"],["Llevaré a mi abuelita para que le compre a sus gatitos","Instagram, Feria Velú"]],
   find:"<b>Las publicaciones de la feria movieron intención de compra:</b> 18 personas dicen que van a comprar o probar el snack, o ir a la feria, y 11 nombran Donkat. Tienen menos reproducciones que el contenido de producto, pero su conversación es de compra."},
