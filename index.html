@@ -271,18 +271,18 @@ const ICON={
 const ico=(r,sm)=>`<span class="ico ${r}${sm?" sm":""}">${ICON[r]}</span>`;
 const inter=m=>m.l+m.c+(m.s||0)+(m.g||0);
 const pl=(k,a,b)=>k+" "+(k===1?a:b);
-const hasM=m=>m&&typeof m==="object";
+const hasM=m=>m&&typeof m==="object"&&m.v>0;
 
 // Totales: cada enlace cuenta una sola vez aunque aparezca en varias filas (UGC)
 function agg(list){
   const seen=new Map();
-  for(const p of list) if(p.m&&typeof p.m==="object"&&!seen.has(p.url)) seen.set(p.url,p.m);
+  for(const p of list) if(hasM(p.m)&&!seen.has(p.url)) seen.set(p.url,p.m);
   const ms=[...seen.values()];
   const a={valores:valores(list),rows:list.filter(p=>p.fee).length,total:list.length,fee:list.reduce((x,p)=>x+p.fee,0),links:new Set(list.filter(p=>p.url).map(p=>p.url)).size,measured:ms.length,
     v:ms.reduce((x,m)=>x+m.v,0),l:ms.reduce((x,m)=>x+m.l,0),c:ms.reduce((x,m)=>x+m.c,0),i:ms.reduce((x,m)=>x+inter(m),0),
     pending:list.filter(p=>!p.url).length};
   const vis=ms.filter(m=>!m.hl);a.er=vis.length?(vis.reduce((x,m)=>x+m.l+m.c,0))/vis.reduce((x,m)=>x+m.v,0):0;a.hidden=ms.filter(m=>m.hl).length;
-  const feeM=list.filter(p=>p.m&&typeof p.m==="object").reduce((x,p)=>x+p.fee,0);
+  const feeM=list.filter(p=>hasM(p.m)).reduce((x,p)=>x+p.fee,0);
   a.cpv=feeM/a.v;a.cpe=feeM/a.i;a.creators=new Set(list.map(p=>p.c).filter(c=>!c.startsWith("("))).size;
   return a;
 }
@@ -336,11 +336,12 @@ function table(list,showBrand){
   let cells;
   if(!p.url)cells=`<td colspan="6" class="pend">Enlace pendiente</td>`;
   else if(m==="oculto")cells=`<td colspan="5" class="pend">Me gusta ocultos: se mide en la captura completa</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
+  else if(!hasM(m))cells=`<td colspan="5" class="pend">Reproducciones ocultas: se miden en la próxima actualización</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
   else cells=`<td class="num">${n(m.v)}</td><td class="num">${n(inter(m))}</td><td class="num">${m.hl?"ocultos":pct((m.l+m.c)/m.v)}</td><td class="num">${p.fee?cop(p.fee/m.v):"—"}</td><td class="num">${p.fee?cop(p.fee/inter(m)):"—"}</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
   return `<tr><td class="l">@${p.c}${tag}</td>${showBrand?`<td class="l">${BN[p.b]}</td>`:""}<td class="l">${netChip(p)}</td><td class="num">${p.fee?cop(p.fee):"Sin valor"}</td>${cells}</tr>`}).join("")}
   </tbody></table></div>`;
 }
-function uniq(list){const g=new Map();for(const p of list){if(!(p.url&&p.m&&typeof p.m==="object"))continue;const o=g.get(p.url);if(o){if(!o.c.split(" + @").includes(p.c))o.c+=" + @"+p.c;o.fee+=p.fee}else g.set(p.url,{...p})}return [...g.values()]}
+function uniq(list){const g=new Map();for(const p of list){if(!(p.url&&hasM(p.m)))continue;const o=g.get(p.url);if(o){if(!o.c.split(" + @").includes(p.c))o.c+=" + @"+p.c;o.fee+=p.fee}else g.set(p.url,{...p})}return [...g.values()]}
 
 const UGCSUB="Contenido UGC de Atún P.A.N, Buena Mesa, Donkat, Donkat Feria, Aunt Jemima, Quaker y Harina P.A.N en Instagram y TikTok.";
 function viewAll(){
@@ -430,7 +431,7 @@ function repBody(){
   const a=agg(RP),u=uniq(RP).sort((x,y)=>y.m.v-x.m.v),t=u[0];
   return `<section class="kpis k6" aria-label="Indicadores de las réplicas">
   <div class="kpi"><span>Réplicas</span><b class="num">${a.total}</b><em>Sin valor asignado en la base</em></div>
-  <div class="kpi"><span>Creadores</span><b class="num">${a.creators}</b><em>También tienen salidas de UGC</em></div>
+  <div class="kpi"><span>Creadores</span><b class="num">${a.creators}</b><em>${(()=>{const u=new Set(P.map(p=>p.c)),k=[...new Set(RP.map(p=>p.c))].filter(c=>u.has(c)).length,t=a.creators;return k===t?"También tienen salidas de UGC":k+" de "+t+" también "+(k===1?"tiene":"tienen")+" salidas de UGC"})()}</em></div>
   <div class="kpi"><span>Reproducciones</span><b class="num">${big(a.v)}</b><em>Suma de todas las réplicas</em></div>
   <div class="kpi"><span>Reproducciones por réplica</span><b class="num">${n(a.v/a.measured)}</b><em>Promedio por publicación</em></div>
   <div class="kpi"><span>Interacciones</span><b class="num">${big(a.i)}</b><em>Me gusta, comentarios, compartidos y guardados</em></div>
