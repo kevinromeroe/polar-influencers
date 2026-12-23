@@ -244,7 +244,7 @@ const BRANDS=[["PAN","Atún P.A.N"],["BM","Buena Mesa"],["DK","Donkat"],["DKF","
 const BN=Object.fromEntries(BRANDS);
 const BC={all:["var(--polar)","var(--polar)","var(--on-polar)"],PAN:["var(--pan)","var(--pan-mark)","var(--on-pan)"],BM:["var(--bm)","var(--bm)","var(--on-brand)"],DK:["var(--dk)","var(--dk)","var(--on-brand)"],DKF:["var(--dkf)","var(--dkf)","var(--on-brand)"],AJ:["var(--aj)","var(--aj)","var(--on-brand)"],QK:["var(--qk)","var(--qk)","var(--on-brand)"],HP:["var(--hp)","var(--hp)","var(--on-brand)"],RP:["var(--rp)","var(--rp)","var(--bg)"],CP:["var(--cp)","var(--cp)","var(--bg)"],int:["var(--warn)","var(--warn)","var(--on-brand)"]};
 // cada fila de la base es una salida; las réplicas no tienen valor en la base
-const fila=([b,c,red,url,m,tag,extra,valor])=>({b,c,red,url,m,tag:tag||"",extra:extra||"",fee:(extra==="mismo pago"||extra==="réplica")?0:(valor||FEE)});
+const fila=([b,c,red,url,m,tag,extra,valor])=>({b,c,red,url,m,tag:tag||"",extra:extra||"",fee:(extra==="mismo pago"||extra==="réplica"||extra==="bonificado")?0:(valor||FEE)});
 const TODAS=R.map(fila);
 // tres frentes que nunca se suman: P = UGC, RP = réplicas y PG = campaña paga
 const P=TODAS.filter(p=>p.extra!=="réplica"),RP=TODAS.filter(p=>p.extra==="réplica");
@@ -332,17 +332,17 @@ function nets(list){
 const netChip=p=>NET[p.red]?`<span class="chip">${ico(p.red,1)}${NET[p.red][0]}</span>`:"—";
 function table(list,showBrand){
   return `<div class="tw"><table><thead><tr><th class="l">Creador</th>${showBrand?'<th class="l">Marca</th>':""}<th class="l">Red</th><th>Inversión</th><th>Reproducciones</th><th>Interacciones</th><th>Engagement</th><th>Costo / reproducción</th><th>Costo / interacción</th><th class="l">Publicación</th></tr></thead><tbody>
-  ${list.map(p=>{const m=p.m;const tag=(p.tag==="feria"?'<span class="tag">Feria Velú</span>':"")+(p.extra?`<span class="tag">${p.extra}</span>`:"");
+  ${list.map(p=>{const m=p.m;const tag=(p.tag==="feria"?'<span class="tag">Feria Velú</span>':p.tag==="historia"?'<span class="tag">Historia</span>':"")+(p.extra?`<span class="tag">${p.extra}</span>`:"");
   let cells;
-  if(!p.url)cells=`<td colspan="6" class="pend">Enlace pendiente</td>`;
+  if(!p.url&&p.extra!=="bonificado")cells=`<td colspan="6" class="pend">Enlace pendiente</td>`;
   else if(m==="oculto")cells=`<td colspan="5" class="pend">Me gusta ocultos: se mide en la captura completa</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
   else if(!hasM(m))cells=`<td colspan="5" class="pend">Reproducciones ocultas: se miden en la próxima actualización</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
-  else{const sib=!p.fee&&p.extra==="mismo pago"?P.find(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee&&hasM(q.m)):null,
+  else{const sib=!p.fee&&(p.extra==="mismo pago"||p.extra==="bonificado")?[...P,...PG].find(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee&&hasM(q.m)):null,
     cv=p.fee?cop(p.fee/m.v):sib?cop(sib.fee/(m.v+sib.m.v))+"*":"—",
     ce=p.fee?(inter(m)?cop(p.fee/inter(m)):"—"):sib?cop(sib.fee/(inter(m)+inter(sib.m)))+"*":"—";
-  cells=`<td class="num">${n(m.v)}</td><td class="num">${m.hl&&!inter(m)?"ocultos":n(inter(m))}</td><td class="num">${m.hl?"ocultos":pct((m.l+m.c)/m.v)}</td><td class="num">${cv}</td><td class="num">${ce}</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`}
-  return `<tr><td class="l">@${p.c}${tag}</td>${showBrand?`<td class="l">${BN[p.b]}</td>`:""}<td class="l">${netChip(p)}</td><td class="num">${p.fee?cop(p.fee):p.extra==="mismo pago"?"Mismo pago":"Sin valor"}</td>${cells}</tr>`}).join("")}
-  </tbody></table></div>${list.some(p=>!p.fee&&p.extra==="mismo pago"&&P.some(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee))?`<p class="foot">* Mismo pago: el creador publicó el mismo contenido en las dos redes. El costo se calcula con el pago único y las reproducciones e interacciones de las dos publicaciones.</p>`:""}`;
+  cells=`<td class="num">${n(m.v)}</td><td class="num">${m.hl&&!inter(m)?"ocultos":n(inter(m))}</td><td class="num">${m.hl?"ocultos":pct((m.l+m.c)/m.v)}</td><td class="num">${cv}</td><td class="num">${ce}</td><td class="l">${p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a>`:"Insights"}</td>`}
+  return `<tr><td class="l">@${p.c}${tag}</td>${showBrand?`<td class="l">${BN[p.b]}</td>`:""}<td class="l">${netChip(p)}</td><td class="num">${p.fee?cop(p.fee):p.extra==="mismo pago"?"Mismo pago":p.extra==="bonificado"?"Bonificado":"Sin valor"}</td>${cells}</tr>`}).join("")}
+  </tbody></table></div>${list.some(p=>!p.fee&&p.extra==="mismo pago"&&P.some(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee))?`<p class="foot">* Mismo pago: el creador publicó el mismo contenido en las dos redes. El costo se calcula con el pago único y las reproducciones e interacciones de las dos publicaciones.</p>`:""}${list.some(p=>p.extra==="bonificado")?`<p class="foot">* Bonificado: la historia no tiene costo y suma a las cifras de la campaña paga. Su costo por reproducción se calcula con el pago de la publicación del mismo influencer.</p>`:""}`;
 }
 function uniq(list){const g=new Map();for(const p of list){if(!(p.url&&hasM(p.m)))continue;const o=g.get(p.url);if(o){if(!o.c.split(" + @").includes(p.c))o.c+=" + @"+p.c;o.fee+=p.fee}else g.set(p.url,{...p})}return [...g.values()]}
 
@@ -410,7 +410,7 @@ function pagaBody(){
   const a=agg(PG),s=k=>PG.reduce((x,p)=>x+(p.m[k]||0),0),p=PG[0];
   const parts=[["Me gusta",s("l")],["Guardados",s("g")],["Compartidos",s("s")],["Comentarios",s("c")]].sort((x,y)=>y[1]-x[1]);
   return `<section class="kpis k6" aria-label="Indicadores de la campaña paga">
-  <div class="kpi"><span>Inversión</span><b class="num">${cop(a.fee)}</b><em>Valor de las ${PG.length} publicaciones (sin IVA)</em></div>
+  <div class="kpi"><span>Inversión</span><b class="num">${cop(a.fee)}</b><em>Valor de las ${pagaN()} publicaciones (sin IVA)</em></div>
   <div class="kpi"><span>Reproducciones</span><b class="num">${big(a.v)}</b><em>En ${pagaRedes()}</em></div>
   <div class="kpi"><span>Interacciones</span><b class="num">${big(a.i)}</b><em>Me gusta, comentarios, compartidos y guardados</em></div>
   <div class="kpi"><span>Engagement</span><b class="num">${pct(a.er)}</b><em>Me gusta y comentarios por cada 100 reproducciones</em></div>
@@ -423,14 +423,28 @@ function pagaBody(){
   <div class="kpi"><span>Valor por interacción</span><b class="num">${cop(E)}</b><em>Me gusta, comentarios, compartidos y guardados</em></div>
   </section>`})()}
   ${(()=>{const E=D.paga.emv;if(!E)return"";const nom=D.paga.nombres||{};
-  const f=PG.map(p=>{const i=inter(p.m),emv=i*E;return{p,i,emv,roi:p.fee?(emv-p.fee)/p.fee:0}}).sort((x,y)=>y.emv-x.emv);
-  return `<section class="card"><h3>Resultado por influencer</h3><p class="lead">EMV: cada interacción se valora en ${cop(E)}. ROI: (EMV − inversión) ÷ inversión.</p><div class="tw"><table><thead><tr><th>Influencer</th><th>Red</th><th class="r">Reproducciones</th><th class="r">Interacciones</th><th class="r">EMV</th><th class="r">Inversión</th><th class="r">ROI</th></tr></thead><tbody>${f.map(x=>`<tr><td><b>${nom[x.p.c]||"@"+x.p.c}</b><small>@${x.p.c}</small></td><td>${NET[x.p.red][0]}</td><td class="r num">${n(x.p.m.v)}</td><td class="r num">${n(x.i)}</td><td class="r num">${cop(x.emv)}</td><td class="r num">${cop(x.p.fee)}</td><td class="r num"><b>${x.roi>=0?"+":""}${pct(x.roi)}</b></td></tr>`).join("")}</tbody></table></div><p class="find"><b>${f[0].p.c in nom?nom[f[0].p.c]:"@"+f[0].p.c} generó el mayor valor:</b> ${cop(f[0].emv)} de EMV con ${cop(f[0].p.fee)} de inversión.</p></section>`})()}
+  const g=new Map();PG.forEach(p=>{const x=g.get(p.c)||{c:p.c,v:0,i:0,fee:0,reds:[],h:0};x.v+=p.m.v;x.i+=inter(p.m);x.fee+=p.fee;const r=NET[p.red][0];if(!x.reds.includes(r))x.reds.push(r);if(p.extra==="bonificado")x.h++;g.set(p.c,x)});
+  const f=[...g.values()].map(x=>({...x,emv:x.i*E,roi:x.fee?(x.i*E-x.fee)/x.fee:0})).sort((x,y)=>y.emv-x.emv);
+  return `<section class="card"><h3>Resultado por influencer</h3><p class="lead">EMV: cada interacción se valora en ${cop(E)}. ROI: (EMV − inversión) ÷ inversión.</p><div class="tw"><table><thead><tr><th>Influencer</th><th>Red</th><th class="r">Reproducciones</th><th class="r">Interacciones</th><th class="r">EMV</th><th class="r">Inversión</th><th class="r">ROI</th></tr></thead><tbody>${f.map(x=>`<tr><td><b>${nom[x.c]||"@"+x.c}</b><small>@${x.c}${x.h?" · con historia bonificada":""}</small></td><td>${x.reds.join(" e ")}</td><td class="r num">${n(x.v)}</td><td class="r num">${n(x.i)}</td><td class="r num">${cop(x.emv)}</td><td class="r num">${cop(x.fee)}</td><td class="r num"><b>${x.roi>=0?"+":""}${pct(x.roi)}</b></td></tr>`).join("")}</tbody></table></div><p class="find"><b>${f[0].c in nom?nom[f[0].c]:"@"+f[0].c} generó el mayor valor:</b> ${cop(f[0].emv)} de EMV con ${cop(f[0].fee)} de inversión.</p></section>`})()}
+  ${(()=>{const h=D.paga.historia;if(!h)return"";const pc=x=>x.toLocaleString("es-CO")+" %";const E=D.paga.emv||0,nom=(D.paga.nombres||{})[h.handle]||"@"+h.handle;
+  return `<section class="card"><h3>Historia bonificada · ${nom}</h3><p class="lead">Bonificado de la agencia: no tiene costo y sus cifras suman al total de la campaña paga. Datos de los Insights de la cuenta de @${h.handle}.</p>
+  <section class="kpis k6"><div class="kpi"><span>Visualizaciones</span><b class="num">${n(h.v)}</b><em>${pc(h.seguidoresPct)} de seguidores</em></div>
+  <div class="kpi"><span>Alcance</span><b class="num">${n(h.alcance)}</b><em>Cuentas que la vieron</em></div>
+  <div class="kpi"><span>Interacciones</span><b class="num">${n(h.likes+h.respuestas+h.compartidos)}</b><em>${n(h.likes)} me gusta, ${n(h.respuestas)} respuestas y ${n(h.compartidos)} veces compartida</em></div>
+  <div class="kpi"><span>Toques en stickers</span><b class="num">${n(h.stickers)}</b><em>${h.sticker}</em></div>
+  <div class="kpi"><span>Visitas al perfil</span><b class="num">${n(h.perfil)}</b><em>${n(h.nuevos)} seguidores nuevos</em></div>
+  <div class="kpi"><span>EMV de la historia</span><b class="num">${cop((h.likes+h.respuestas+h.compartidos)*E)}</b><em>Suma al EMV total de la campaña</em></div></section>
+  <h3 class="sub3">Navegación en la historia</h3>${bars([{l:"Avances",v:h.avances},{l:"Abandonos",v:h.abandonos},{l:"Siguiente historia",v:h.siguiente},{l:"Retrocesos",v:h.retrocesos}],n)}
+  <h3 class="sub3">Público por país</h3>${bars(h.pais.map(([l,v])=>({l,v})),pc)}
+  <h3 class="sub3">Público por edad</h3>${bars(h.edad.map(([l,v])=>({l,v})),pc)}
+  <p class="find"><b>Casi toda la audiencia es de seguidores y de Colombia:</b> ${pc(h.seguidoresPct)} de las visualizaciones vino de seguidores y ${pc(h.pais[0][1])} de la audiencia está en Colombia. El grupo más grande tiene entre 25 y 34 años (${pc(h.edad[2][1])}).</p></section>`})()}
   <section class="card"><h3>Cómo reaccionó la gente</h3><p class="lead">Las ${n(a.i)} interacciones, por tipo.</p>${bars(parts.map(([l,v])=>({l,v})),n)}<p class="find"><b>${pct((s("g")+s("s"))/a.i)} de las interacciones son guardados y compartidos:</b> la gente guardó el video ${n(s("g"))} veces y lo compartió ${n(s("s"))} veces.</p></section>
   ${convCard("CP"," de la campaña paga")}
   <section class="card"><h3>Detalle de las publicaciones</h3>${table(PG,true)}<p class="find"><b>Cada reproducción costó ${cop(a.cpv)}</b> y cada interacción, ${cop(a.cpe)}.</p></section>`;
 }
 const pagaRedes=()=>[...new Set(PG.map(p=>NET[p.red][0]))].join(" e ");
-const pagaSub=()=>`${PG.length} publicaciones de influencers grandes para ${BN[PG[0].b]}, en ${pagaRedes()}. Es una estrategia diferente: sus cifras no se suman a las de UGC.`;
+const pagaN=()=>PG.filter(p=>p.fee).length,pagaH=()=>PG.filter(p=>p.extra==="bonificado").length;
+const pagaSub=()=>`${pagaN()} publicaciones de influencers grandes para ${BN[PG[0].b]}, en ${pagaRedes()}${pagaH()?`, más ${pagaH()===1?"1 historia bonificada":pagaH()+" historias bonificadas"} que suma${pagaH()===1?"":"n"} a las cifras`:""}. Es una estrategia diferente: sus cifras no se suman a las de UGC.`;
 function viewPaga(){
   return `<div class="head"><h2>Campaña paga - Atún P.A.N</h2><p class="sub">${pagaSub()}</p></div>
   ${pagaBody()}
@@ -468,7 +482,7 @@ function estrategias(){
 }
 const TABS=[["all","Resumen de campaña"],...BRANDS,...(RP.length?[["RP","Réplicas"]]:[]),...(PG.length?[["CP","Campaña paga - Atún P.A.N"]]:[])];
 const tabsEl=document.getElementById("tabs"),view=document.getElementById("view");
-tabsEl.innerHTML=TABS.map(([k,l])=>{const c=k==="CP"?PG.length:k==="RP"?RP.length:k==="all"?P.length:P.filter(p=>p.b===k).length;return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k==="all"}" style="--sw:${BC[k][0]}">${k!=="all"?'<span class="sw" aria-hidden="true"></span>':""}${l}${k==="all"&&PG.length?"":` <small>${c}</small>`}</button>`}).join("");
+tabsEl.innerHTML=TABS.map(([k,l])=>{const c=k==="CP"?PG.filter(p=>p.fee).length:k==="RP"?RP.length:k==="all"?P.length:P.filter(p=>p.b===k).length;return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k==="all"}" style="--sw:${BC[k][0]}">${k!=="all"?'<span class="sw" aria-hidden="true"></span>':""}${l}${k==="all"&&PG.length?"":` <small>${c}</small>`}</button>`}).join("");
 const SLUG={all:"resumen",PAN:"atun-pan",BM:"buena-mesa",DK:"donkat",DKF:"donkat-feria",AJ:"aunt-jemima",QK:"quaker",HP:"harina-pan",...(RP.length?{RP:"replicas"}:{}),...(PG.length?{CP:"campana-paga"}:{})};
 const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 window.REPORT_TABS=Object.values(SLUG);

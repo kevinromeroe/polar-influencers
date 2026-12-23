@@ -160,14 +160,19 @@ conv:{
   find:"<b>Los reels de Navidad en familia conectan:</b> 42 de los 43 comentarios son positivos, y los de @mariana_ga29 y @milenamateus__, cocinando con sus abuelas, reúnen 29. 8 cuentan recuerdos propios, un tono que no aparece en las demás marcas."}
 },
 paga:{
- leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026",nombres:{juanessanchezp:"Juanes Sánchez",comiendocontriana:"Sebastián Triana",juliaconsciente_mente:"Juliana Conscientemente",yummy__journey:"Yummy Journey"},
+ leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026", historia:{handle:"comiendocontriana",v:11659,alcance:10425,seguidoresPct:98.1,likes:69,respuestas:6,compartidos:24,stickers:14,sticker:"@harinapancolombia",perfil:36,nuevos:0,
+  avances:6630,abandonos:871,siguiente:572,retrocesos:426,
+  pais:[["Colombia",75.2],["Estados Unidos",4.1],["Panamá",3.5],["España",2.9],["Venezuela",2.8]],
+  edad:[["13-17",2.1],["18-24",14.1],["25-34",52.4],["35-44",23.6],["45-54",5.5],["55-64",1.6],["65+",0.8]]},   // Insights de la historia bonificada de Sebastián Triana (captura de pantalla de Kevin, 24-dic-2026)
+ nombres:{juanessanchezp:"Juanes Sánchez",comiendocontriana:"Sebastián Triana",juliaconsciente_mente:"Juliana Conscientemente",yummy__journey:"Yummy Journey"},
  emv:1650,   // valor por interacción de la campaña paga: $1.650, el valor contractual (Kevin, 23-dic-2026; antes $950 y $450)
  publicada:"12 de noviembre de 2026",
  rows:[
   ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:330400,l:8124,c:23,s:6387,g:6607},"","",7425000],
   ["PAN","comiendocontriana","ig","https://www.instagram.com/p/Dgxh53nNTt9/",{v:147490,l:5468,c:39,s:0},"","",6598800],
   ["PAN","juliaconsciente_mente","ig","https://www.instagram.com/p/Dgn_7sChA63/",{v:77244,l:1924,c:53,s:0},"","",3931200],
-  ["PAN","yummy__journey","ig","https://www.instagram.com/p/Dgfn1l4JM_Z/",{v:109981,l:5649,c:27,s:0},"","",4230000]
+  ["PAN","yummy__journey","ig","https://www.instagram.com/p/Dgfn1l4JM_Z/",{v:109981,l:5649,c:27,s:0},"","",4230000],
+  ["PAN","comiendocontriana","ig","",{v:11659,l:69,c:6,s:24},"historia","bonificado"]
  ],
  conv:{n:18,src:"TikTok (solo de la publicación de @juanessanchezp)",pos:10,neu:4,neg:4,themes:[["Antojo: «se ve delicioso»",5],["Critican que la receta se llame «ceviche»",3],["Nombran la marca o el producto",1],["Descubren que P.A.N vende atún",1]],quotes:[],
   find:"<b>10 de los 18 comentarios son positivos y 4 son críticos.</b> 3 cuestionan que la receta se llame «ceviche» y 1 se burla del plato. Ninguno critica el producto."}
