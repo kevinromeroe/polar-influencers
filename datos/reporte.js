@@ -157,9 +157,12 @@ conv:{
   find:"<b>Los reels de Navidad en familia conectan:</b> 42 de los 43 comentarios son positivos, y los de @mariana_ga29 y @milenamateus__, cocinando con sus abuelas, reúnen 29. 8 cuentan recuerdos propios, un tono que no aparece en las demás marcas."}
 },
 paga:{
- leido:"2026-11-30",leidoTexto:"30 de noviembre de 2026",publicada:"12 de noviembre de 2026",
+ leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026",publicada:"12 de noviembre de 2026",
  rows:[
-  ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:328000,l:8066,c:23,s:6342,g:6556},"","",7425000]
+  ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:330300,l:8121,c:23,s:6387,g:6606},"","",7425000],
+  ["PAN","comiendocontriana","ig","https://www.instagram.com/p/Dgxh53nNTt9/",{v:147410,l:5467,c:39,s:0},"","",6598800],
+  ["PAN","juliaconsciente_mente","ig","https://www.instagram.com/p/Dgn_7sChA63/",{v:77202,l:1923,c:53,s:0},"","",3931200],
+  ["PAN","yummy__journey","ig","https://www.instagram.com/p/Dgfn1l4JM_Z/",{v:109965,l:5649,c:27,s:0},"","",4230000]
  ],
  conv:{n:18,src:"TikTok",pos:10,neu:4,neg:4,themes:[["Antojo: «se ve delicioso»",5],["Critican que la receta se llame «ceviche»",3],["Nombran la marca o el producto",1],["Descubren que P.A.N vende atún",1]],quotes:[],
   find:"<b>10 de los 18 comentarios son positivos y 4 son críticos.</b> 3 cuestionan que la receta se llame «ceviche» y 1 se burla del plato. Ninguno critica el producto."}
