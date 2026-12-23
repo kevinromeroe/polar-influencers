@@ -421,7 +421,7 @@ function pagaBody(){
 const pagaRedes=()=>[...new Set(PG.map(p=>NET[p.red][0]))].join(" e ");
 const pagaSub=()=>`${PG.length} publicaciones de influencers grandes para ${BN[PG[0].b]}, en ${pagaRedes()}. Es una estrategia diferente: sus cifras no se suman a las de UGC.`;
 function viewPaga(){
-  return `<div class="head"><h2>Campaña paga</h2><p class="sub">${pagaSub()}</p></div>
+  return `<div class="head"><h2>Campaña paga - Atún P.A.N</h2><p class="sub">${pagaSub()}</p></div>
   ${pagaBody()}
   <p class="foot">Fuente: datos públicos de Instagram y TikTok capturados por Datalítica.</p>`;
 }
@@ -455,7 +455,7 @@ function estrategias(){
   ${col("Campaña paga",`Video de @${PG[0].c} para ${BN[PG[0].b]} en ${NET[PG[0].red][0]}.`,g,D.paga.leido>D.corte?D.paga.leidoTexto:D.corteTexto,"var(--cp)")}
   </div><p class="find"><b>El UGC suma ${big(ALL.v)} reproducciones en ${pl(ALL.total,"salida","salidas")}.</b> ${RP.length?`Las réplicas suman ${big(r.v)} en ${pl(r.total,"salida","salidas")}`:""}${RP.length?" y la":"La"} campaña paga, ${big(g.v)} en ${pl(g.total,"salida","salidas")}.</p></section>`;
 }
-const TABS=[["all","Resumen de campaña"],...BRANDS,...(RP.length?[["RP","Réplicas"]]:[]),...(PG.length?[["CP","Campaña paga"]]:[])];
+const TABS=[["all","Resumen de campaña"],...BRANDS,...(RP.length?[["RP","Réplicas"]]:[]),...(PG.length?[["CP","Campaña paga - Atún P.A.N"]]:[])];
 const tabsEl=document.getElementById("tabs"),view=document.getElementById("view");
 tabsEl.innerHTML=TABS.map(([k,l])=>{const c=k==="CP"?PG.length:k==="RP"?RP.length:k==="all"?P.filter(p=>p.fee).length:P.filter(p=>p.b===k&&p.fee).length;return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k==="all"}" style="--sw:${BC[k][0]}">${k!=="all"?'<span class="sw" aria-hidden="true"></span>':""}${l}${k==="all"&&PG.length?"":` <small>${c}</small>`}</button>`}).join("");
 const SLUG={all:"resumen",PAN:"atun-pan",BM:"buena-mesa",DK:"donkat",DKF:"donkat-feria",AJ:"aunt-jemima",QK:"quaker",HP:"harina-pan",...(RP.length?{RP:"replicas"}:{}),...(PG.length?{CP:"campana-paga"}:{})};
