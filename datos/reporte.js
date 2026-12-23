@@ -164,7 +164,7 @@ paga:{
   ["PAN","juliaconsciente_mente","ig","https://www.instagram.com/p/Dgn_7sChA63/",{v:77202,l:1923,c:53,s:0},"","",3931200],
   ["PAN","yummy__journey","ig","https://www.instagram.com/p/Dgfn1l4JM_Z/",{v:109965,l:5649,c:27,s:0},"","",4230000]
  ],
- conv:{n:18,src:"TikTok",pos:10,neu:4,neg:4,themes:[["Antojo: «se ve delicioso»",5],["Critican que la receta se llame «ceviche»",3],["Nombran la marca o el producto",1],["Descubren que P.A.N vende atún",1]],quotes:[],
+ conv:{n:18,src:"TikTok (solo de la publicación de @juanessanchezp)",pos:10,neu:4,neg:4,themes:[["Antojo: «se ve delicioso»",5],["Critican que la receta se llame «ceviche»",3],["Nombran la marca o el producto",1],["Descubren que P.A.N vende atún",1]],quotes:[],
   find:"<b>10 de los 18 comentarios son positivos y 4 son críticos.</b> 3 cuestionan que la receta se llame «ceviche» y 1 se burla del plato. Ninguno critica el producto."}
 }
 };

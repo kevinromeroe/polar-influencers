@@ -358,8 +358,7 @@ function viewAll(){
   const fCpv=`<p class="find"><b>${worst.l} es la marca más costosa por reproducción (${cop(worst.a.cpv)}).</b>${worst.k==="DKF"?` Son ${fer.rows} salidas de la Feria Velú: promedian ${n(fer.v/ferU.length)} reproducciones por publicación y son, en su mayoría, invitaciones a un evento de 3 días.`:""}</p>`;
   const fNet=`<p class="find"><b>TikTok tiene ${tt.links} de las ${ALL.links} publicaciones y aporta ${pct(tt.v/ALL.v)} de las reproducciones.</b> ${pct(tt.er)===pct(ig.er)?`El engagement es igual en las dos redes: ${pct(tt.er)}.`:tt.er>ig.er?`También tiene más engagement: ${pct(tt.er)} frente a ${pct(ig.er)} en Instagram.`:`Instagram, en cambio, tiene más engagement: ${pct(ig.er)} frente a ${pct(tt.er)}.`}</p>`;
   const fTop=`<p class="find"><b>${t10tt} de las 10 publicaciones de UGC con más reproducciones son de TikTok.</b> Donkat aparece ${dkIn===1?"una sola vez":dkIn+" veces"} aunque tiene ${dkRows} de las ${ALL.rows} salidas de UGC.</p>`;
-  return `<div class="head"><h2>Resumen de campaña</h2><p class="sub">Tres frentes, cada uno con sus propias cifras: UGC, réplicas y campaña paga.</p></div>
-  ${PG.length?estrategias()+`<div class="sec"><h2>UGC</h2><p>${UGCSUB} No incluye réplicas ni campaña paga.</p></div>`:""}
+  return `<div class="head"><h2>Resumen de campaña</h2><p class="sub">Cifras de UGC. La campaña paga de influencers grandes va aparte, en su propia pestaña, y no se suma aquí.</p></div>
   ${kpis(ALL)}
   <ul class="ins">
    <li><b>Dos publicaciones concentran ${pct(t2/ALL.v)} de las reproducciones:</b> @${top[0].c} (${BN[top[0].b]}, ${big(top[0].m.v)}) y @${top[1].c} (${BN[top[1].b]}, ${big(top[1].m.v)}). ${top[0].red===top[1].red?`Las dos son de ${NET[top[0].red][0]}.`:`Una es de ${NET[top[0].red][0]} y la otra de ${NET[top[1].red][0]}.`}</li>
@@ -374,7 +373,6 @@ function viewAll(){
   ${convCard("all",conRep("all")?" de UGC y réplicas":" de UGC")}
   <section class="card"><h3>Las 10 publicaciones de UGC con más reproducciones</h3>${table(top.slice(0,10),true)}${fTop}</section>
   ${RP.length?`<div class="repsec"><div class="sec"><h2>Réplicas</h2><p>${repSub()}</p></div>${repBody()}</div>`:""}
-  ${PG.length?`<div class="pagasec"><div class="sec"><h2>Campaña paga</h2><p>${pagaSub()}</p></div>${pagaBody()}</div>`:""}
   <p class="foot">Fuente: datos públicos de Instagram y TikTok capturados por Datalítica. Cuando varias salidas comparten la misma publicación, sus reproducciones se cuentan una sola vez. Los guardados de Instagram no son públicos, y en los reels con me gusta ocultos el engagement no entra en el promedio.</p>`;
 }
 // avisa en la pestaña de la marca qué frentes se miden aparte
@@ -409,8 +407,8 @@ function pagaBody(){
   const a=agg(PG),s=k=>PG.reduce((x,p)=>x+(p.m[k]||0),0),p=PG[0];
   const parts=[["Me gusta",s("l")],["Guardados",s("g")],["Compartidos",s("s")],["Comentarios",s("c")]].sort((x,y)=>y[1]-x[1]);
   return `<section class="kpis k6" aria-label="Indicadores de la campaña paga">
-  <div class="kpi"><span>Inversión</span><b class="num">${cop(a.fee)}</b><em>Valor de esta publicación</em></div>
-  <div class="kpi"><span>Reproducciones</span><b class="num">${big(a.v)}</b><em>En ${NET[p.red][0]}</em></div>
+  <div class="kpi"><span>Inversión</span><b class="num">${cop(a.fee)}</b><em>Valor de las ${PG.length} publicaciones (sin IVA)</em></div>
+  <div class="kpi"><span>Reproducciones</span><b class="num">${big(a.v)}</b><em>En ${pagaRedes()}</em></div>
   <div class="kpi"><span>Interacciones</span><b class="num">${big(a.i)}</b><em>Me gusta, comentarios, compartidos y guardados</em></div>
   <div class="kpi"><span>Engagement</span><b class="num">${pct(a.er)}</b><em>Me gusta y comentarios por cada 100 reproducciones</em></div>
   <div class="kpi"><span>Costo por reproducción</span><b class="num">${cop(a.cpv)}</b><em>Inversión dividida entre reproducciones</em></div>
@@ -418,13 +416,14 @@ function pagaBody(){
   </section>
   <section class="card"><h3>Cómo reaccionó la gente</h3><p class="lead">Las ${n(a.i)} interacciones, por tipo.</p>${bars(parts.map(([l,v])=>({l,v})),n)}<p class="find"><b>${pct((s("g")+s("s"))/a.i)} de las interacciones son guardados y compartidos:</b> la gente guardó el video ${n(s("g"))} veces y lo compartió ${n(s("s"))} veces.</p></section>
   ${convCard("CP"," de la campaña paga")}
-  <section class="card"><h3>Detalle de la publicación</h3>${table(PG,true)}<p class="find"><b>Cada reproducción costó ${cop(a.cpv)}</b> y cada interacción, ${cop(a.cpe)}.</p></section>`;
+  <section class="card"><h3>Detalle de las publicaciones</h3>${table(PG,true)}<p class="find"><b>Cada reproducción costó ${cop(a.cpv)}</b> y cada interacción, ${cop(a.cpe)}.</p></section>`;
 }
-const pagaSub=()=>{const p=PG[0];return `Video de @${p.c} para ${BN[p.b]} en ${NET[p.red][0]}, publicado el ${D.paga.publicada}. Es una estrategia diferente: sus cifras no se suman a las de UGC ni a las de las réplicas.`};
+const pagaRedes=()=>[...new Set(PG.map(p=>NET[p.red][0]))].join(" e ");
+const pagaSub=()=>`${PG.length} publicaciones de influencers grandes para ${BN[PG[0].b]}, en ${pagaRedes()}. Es una estrategia diferente: sus cifras no se suman a las de UGC.`;
 function viewPaga(){
   return `<div class="head"><h2>Campaña paga</h2><p class="sub">${pagaSub()}</p></div>
   ${pagaBody()}
-  <p class="foot">Fuente: datos públicos de TikTok capturados por Datalítica.</p>`;
+  <p class="foot">Fuente: datos públicos de Instagram y TikTok capturados por Datalítica.</p>`;
 }
 const repSub=()=>`El mismo contenido de UGC publicado en otra red. Sus cifras no se suman a las de UGC ni a las de la campaña paga.`;
 function repBody(){
@@ -464,7 +463,7 @@ const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 window.REPORT_TABS=Object.values(SLUG);
 document.getElementById("y").textContent=new Date().getFullYear();
 function show(k){
-  document.getElementById("corte").textContent=PG.length&&k==="all"&&D.paga.leido>D.corte?`Datos públicos: UGC y réplicas al ${D.corteTexto}, y campaña paga al ${D.paga.leidoTexto}`:"Datos públicos al "+(k==="CP"&&D.paga.leido>D.corte?D.paga.leidoTexto:D.corteTexto);
+  document.getElementById("corte").textContent="Datos públicos al "+(k==="CP"&&D.paga.leido>D.corte?D.paga.leidoTexto:D.corteTexto);
   for(const b of tabsEl.children)b.setAttribute("aria-selected",b.dataset.k===k);
   const a=document.getElementById("pdf");a.href="pdf/"+SLUG[k]+".pdf";a.setAttribute("download","Reporte influencers Polar - "+TABS.find(t=>t[0]===k)[1]+".pdf");
   if(location.hash.slice(1)!==SLUG[k])history.replaceState(null,"",k==="all"?location.pathname:"#"+SLUG[k]);
