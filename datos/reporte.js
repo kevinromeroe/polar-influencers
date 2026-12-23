@@ -120,7 +120,7 @@ rows:[
  ["HP","mariana_ga29","ig","https://www.instagram.com/p/Dgdr1B3xSIZ/",{v:4441,l:165,c:30,s:0},"",""],
  ["HP","mamatenutre","ig","https://www.instagram.com/p/DgbHFEwhz1V/",{v:836,l:0,c:7,s:0,hl:1},"",""],
  ["HP","milenamateus__","ig","https://www.instagram.com/p/Dgc-4vKRH4_/",{v:2803,l:146,c:51,s:18},"",""],
- ["HP","08daniela","ig","https://www.instagram.com/p/DgtKYxzN-pd/",{v:3531,l:97,c:12,s:1},"","mismo pago"],
+ ["HP","08daniela","ig","https://www.instagram.com/p/DgtKYxzN-pd/",{v:3531,l:97,c:12,s:1},"",""],
  ["HP","mp_cuervo","ig","https://www.instagram.com/p/DgxX1oVxRDN/",{v:2849,l:76,c:14,s:0},"",""],
  ["HP","daniel_ocampoo","ig","https://www.instagram.com/p/Dg2q3Swx6Dq/",{v:7640,l:182,c:12,s:0},"",""],
  ["HP","angiecastillo_17","ig","https://www.instagram.com/p/Dg3YWNzh0UU/",{v:7193,l:0,c:54,s:0},"",""],

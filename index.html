@@ -337,9 +337,12 @@ function table(list,showBrand){
   if(!p.url)cells=`<td colspan="6" class="pend">Enlace pendiente</td>`;
   else if(m==="oculto")cells=`<td colspan="5" class="pend">Me gusta ocultos: se mide en la captura completa</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
   else if(!hasM(m))cells=`<td colspan="5" class="pend">Reproducciones ocultas: se miden en la próxima actualización</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
-  else cells=`<td class="num">${n(m.v)}</td><td class="num">${n(inter(m))}</td><td class="num">${m.hl?"ocultos":pct((m.l+m.c)/m.v)}</td><td class="num">${p.fee?cop(p.fee/m.v):"—"}</td><td class="num">${p.fee?cop(p.fee/inter(m)):"—"}</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`;
-  return `<tr><td class="l">@${p.c}${tag}</td>${showBrand?`<td class="l">${BN[p.b]}</td>`:""}<td class="l">${netChip(p)}</td><td class="num">${p.fee?cop(p.fee):"Sin valor"}</td>${cells}</tr>`}).join("")}
-  </tbody></table></div>`;
+  else{const sib=!p.fee&&p.extra==="mismo pago"?P.find(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee&&hasM(q.m)):null,
+    cv=p.fee?cop(p.fee/m.v):sib?cop(sib.fee/(m.v+sib.m.v))+"*":"—",
+    ce=p.fee?(inter(m)?cop(p.fee/inter(m)):"—"):sib?cop(sib.fee/(inter(m)+inter(sib.m)))+"*":"—";
+  cells=`<td class="num">${n(m.v)}</td><td class="num">${m.hl&&!inter(m)?"ocultos":n(inter(m))}</td><td class="num">${m.hl?"ocultos":pct((m.l+m.c)/m.v)}</td><td class="num">${cv}</td><td class="num">${ce}</td><td class="l"><a class="go" href="${p.url}" target="_blank" rel="noopener">Ver</a></td>`}
+  return `<tr><td class="l">@${p.c}${tag}</td>${showBrand?`<td class="l">${BN[p.b]}</td>`:""}<td class="l">${netChip(p)}</td><td class="num">${p.fee?cop(p.fee):p.extra==="mismo pago"?"Mismo pago":"Sin valor"}</td>${cells}</tr>`}).join("")}
+  </tbody></table></div>${list.some(p=>!p.fee&&p.extra==="mismo pago"&&P.some(q=>q!==p&&q.b===p.b&&q.c===p.c&&q.fee))?`<p class="foot">* Mismo pago: el creador publicó el mismo contenido en las dos redes. El costo se calcula con el pago único y las reproducciones e interacciones de las dos publicaciones.</p>`:""}`;
 }
 function uniq(list){const g=new Map();for(const p of list){if(!(p.url&&hasM(p.m)))continue;const o=g.get(p.url);if(o){if(!o.c.split(" + @").includes(p.c))o.c+=" + @"+p.c;o.fee+=p.fee}else g.set(p.url,{...p})}return [...g.values()]}
 
@@ -356,7 +359,7 @@ function viewAll(){
   const sh1=tbTop.m.v/tb.a.v;
   const fBrand=sh1>=.5?`<p class="find"><b>${tb.l} lidera en reproducciones (${big(tb.a.v)}), pero depende de una sola publicación:</b> @${tbTop.c} aporta ${pct(sh1)} de lo que suma la marca.</p>`:`<p class="find"><b>${tb.l} lidera en reproducciones (${big(tb.a.v)}) con un resultado repartido:</b> su publicación más vista, de @${tbTop.c}, aporta solo ${pct(sh1)} del total de la marca.</p>`;
   const fCpv=`<p class="find"><b>${worst.l} es la marca más costosa por reproducción (${cop(worst.a.cpv)}).</b>${worst.k==="DKF"?` Son ${fer.rows} salidas de la Feria Velú: promedian ${n(fer.v/ferU.length)} reproducciones por publicación y son, en su mayoría, invitaciones a un evento de 3 días.`:""}</p>`;
-  const fNet=`<p class="find"><b>TikTok tiene ${tt.links} de las ${ALL.links} publicaciones y aporta ${pct(tt.v/ALL.v)} de las reproducciones.</b> ${pct(tt.er)===pct(ig.er)?`El engagement es igual en las dos redes: ${pct(tt.er)}.`:tt.er>ig.er?`También tiene más engagement: ${pct(tt.er)} frente a ${pct(ig.er)} en Instagram.`:`Instagram, en cambio, tiene más engagement: ${pct(ig.er)} frente a ${pct(tt.er)}.`}</p>`;
+  const fNet=`<p class="find"><b>TikTok tiene ${tt.links} de las ${ALL.links} publicaciones distintas y aporta ${pct(tt.v/ALL.v)} de las reproducciones.</b> ${pct(tt.er)===pct(ig.er)?`El engagement es igual en las dos redes: ${pct(tt.er)}.`:tt.er>ig.er?`También tiene más engagement: ${pct(tt.er)} frente a ${pct(ig.er)} en Instagram.`:`Instagram, en cambio, tiene más engagement: ${pct(ig.er)} frente a ${pct(tt.er)}.`}</p>`;
   const fTop=`<p class="find"><b>${t10tt} de las 10 publicaciones de UGC con más reproducciones son de TikTok.</b> Donkat aparece ${dkIn===1?"una sola vez":dkIn+" veces"} aunque tiene ${dkRows} de las ${ALL.rows} salidas de UGC.</p>`;
   return `<div class="head"><h2>Resumen de campaña</h2><p class="sub">Cifras de UGC. La campaña paga de influencers grandes va aparte, en su propia pestaña, y no se suma aquí.</p></div>
   ${kpis(ALL)}
@@ -393,7 +396,7 @@ function viewBrand(k){
   const fNet=ni.measured&&nt.measured?`<p class="find"><b>${nt.cpv<ni.cpv?"TikTok":"Instagram"} sale más barato en ${l}:</b> ${cop(Math.min(nt.cpv,ni.cpv))} por reproducción, frente a ${cop(Math.max(nt.cpv,ni.cpv))} en ${nt.cpv<ni.cpv?"Instagram":"TikTok"}.</p>`:`<p class="find"><b>Todas las publicaciones de ${l} están en ${nt.measured?"TikTok":"Instagram"}</b>, con ${cop(a.cpv)} por reproducción frente a ${cop(ALL.cpv)} de todo el UGC.</p>`;
   const cheap=u.filter(p=>p.fee).sort((x,y)=>x.fee/x.m.v-y.fee/y.m.v),hid=a.hidden;
   const fTab=cheap.length===1?`<p class="find"><b>Cada reproducción de ${l} costó ${cop(cheap[0].fee/cheap[0].m.v)}</b>, frente a ${cop(ALL.cpv)} del promedio de UGC.</p>`:`<p class="find"><b>El costo por reproducción va de ${cop(cheap[0].fee/cheap[0].m.v)} a ${cop(cheap[cheap.length-1].fee/cheap[cheap.length-1].m.v)}</b> entre las publicaciones de ${l}${new Set(list.filter(p=>p.fee).map(p=>p.fee)).size===1?", con el mismo valor por salida":""}.${hid?` ${hid} ${hid>1?"publicaciones tienen":"publicación tiene"} los me gusta ocultos: su engagement no entra en el promedio.`:""}</p>`;
-  return `<div class="head"><h2>${l}</h2><p class="sub">${pl(a.creators,"creador","creadores")} y ${pl(a.total,"salida","salidas")} de UGC.${fuera(k)}${a.pending?` ${a.pending===1?"1 salida aún no tiene":a.pending+" salidas aún no tienen"} enlace.`:""}</p></div>
+  return `<div class="head"><h2>${l}</h2><p class="sub">${pl(a.creators,"creador","creadores")} y ${pl(a.total,"salida","salidas")} de UGC (${ni.total} en Instagram y ${nt.total} en TikTok).${fuera(k)}${a.pending?` ${a.pending===1?"1 salida aún no tiene":a.pending+" salidas aún no tienen"} enlace.`:""}</p></div>
   ${kpis(a)}
   <ul class="ins">${lines.join("")}</ul>
   <div class="grid2">
@@ -465,7 +468,7 @@ function estrategias(){
 }
 const TABS=[["all","Resumen de campaña"],...BRANDS,...(RP.length?[["RP","Réplicas"]]:[]),...(PG.length?[["CP","Campaña paga - Atún P.A.N"]]:[])];
 const tabsEl=document.getElementById("tabs"),view=document.getElementById("view");
-tabsEl.innerHTML=TABS.map(([k,l])=>{const c=k==="CP"?PG.length:k==="RP"?RP.length:k==="all"?P.filter(p=>p.fee).length:P.filter(p=>p.b===k&&p.fee).length;return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k==="all"}" style="--sw:${BC[k][0]}">${k!=="all"?'<span class="sw" aria-hidden="true"></span>':""}${l}${k==="all"&&PG.length?"":` <small>${c}</small>`}</button>`}).join("");
+tabsEl.innerHTML=TABS.map(([k,l])=>{const c=k==="CP"?PG.length:k==="RP"?RP.length:k==="all"?P.length:P.filter(p=>p.b===k).length;return `<button class="tab" role="tab" data-k="${k}" aria-selected="${k==="all"}" style="--sw:${BC[k][0]}">${k!=="all"?'<span class="sw" aria-hidden="true"></span>':""}${l}${k==="all"&&PG.length?"":` <small>${c}</small>`}</button>`}).join("");
 const SLUG={all:"resumen",PAN:"atun-pan",BM:"buena-mesa",DK:"donkat",DKF:"donkat-feria",AJ:"aunt-jemima",QK:"quaker",HP:"harina-pan",...(RP.length?{RP:"replicas"}:{}),...(PG.length?{CP:"campana-paga"}:{})};
 const KEY=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 window.REPORT_TABS=Object.values(SLUG);
