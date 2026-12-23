@@ -427,7 +427,7 @@ function pagaBody(){
   const f=[...g.values()].map(x=>({...x,emv:x.i*E,roi:x.fee?(x.i*E-x.fee)/x.fee:0})).sort((x,y)=>y.emv-x.emv);
   return `<section class="card"><h3>Resultado por influencer</h3><p class="lead">EMV: cada interacción se valora en ${cop(E)}. ROI: (EMV − inversión) ÷ inversión.</p><div class="tw"><table><thead><tr><th>Influencer</th><th>Red</th><th class="r">Reproducciones</th><th class="r">Interacciones</th><th class="r">EMV</th><th class="r">Inversión</th><th class="r">ROI</th></tr></thead><tbody>${f.map(x=>`<tr><td><b>${nom[x.c]||"@"+x.c}</b><small>@${x.c}${x.h?" · con historia bonificada":""}</small></td><td>${x.reds.join(" e ")}</td><td class="r num">${n(x.v)}</td><td class="r num">${n(x.i)}</td><td class="r num">${cop(x.emv)}</td><td class="r num">${cop(x.fee)}</td><td class="r num"><b>${x.roi>=0?"+":""}${pct(x.roi)}</b></td></tr>`).join("")}</tbody></table></div><p class="find"><b>${f[0].c in nom?nom[f[0].c]:"@"+f[0].c} generó el mayor valor:</b> ${cop(f[0].emv)} de EMV con ${cop(f[0].fee)} de inversión.</p></section>`})()}
   ${(()=>{const h=D.paga.historia;if(!h)return"";const pc=x=>x.toLocaleString("es-CO")+" %";const E=D.paga.emv||0,nom=(D.paga.nombres||{})[h.handle]||"@"+h.handle;
-  return `<section class="card"><h3>Historia bonificada · ${nom}</h3><p class="lead">Bonificado de la agencia: no tiene costo y sus cifras suman al total de la campaña paga. Datos de los Insights de la cuenta de @${h.handle}.</p>
+  return `<section class="card"><h3>Historia bonificada · ${nom}</h3><p class="lead">Bonificado de la agencia: no tiene costo y sus cifras suman al total de la campaña paga. Publicada el ${h.fecha}, el mismo día que su reel. Datos entregados por el influencer, desde los Insights de su cuenta.</p>
   <section class="kpis k6"><div class="kpi"><span>Visualizaciones</span><b class="num">${n(h.v)}</b><em>${pc(h.seguidoresPct)} de seguidores</em></div>
   <div class="kpi"><span>Alcance</span><b class="num">${n(h.alcance)}</b><em>Cuentas que la vieron</em></div>
   <div class="kpi"><span>Interacciones</span><b class="num">${n(h.likes+h.respuestas+h.compartidos)}</b><em>${n(h.likes)} me gusta, ${n(h.respuestas)} respuestas y ${n(h.compartidos)} veces compartida</em></div>
@@ -448,7 +448,7 @@ const pagaSub=()=>`${pagaN()} publicaciones de influencers grandes para ${BN[PG[
 function viewPaga(){
   return `<div class="head"><h2>Campaña paga - Atún P.A.N</h2><p class="sub">${pagaSub()}</p></div>
   ${pagaBody()}
-  <p class="foot">Fuente: datos públicos de Instagram y TikTok capturados por Datalítica.</p>`;
+  <p class="foot">Fuente: datos públicos de Instagram y TikTok capturados por Datalítica. Las cifras de la historia bonificada las entregó el influencer, desde los Insights de su cuenta.</p>`;
 }
 const repSub=()=>`El mismo contenido de UGC publicado en otra red. Sus cifras no se suman a las de UGC ni a las de la campaña paga.`;
 function repBody(){

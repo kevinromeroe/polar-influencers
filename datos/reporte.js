@@ -160,7 +160,7 @@ conv:{
   find:"<b>Los reels de Navidad en familia conectan:</b> 42 de los 43 comentarios son positivos, y los de @mariana_ga29 y @milenamateus__, cocinando con sus abuelas, reúnen 29. 8 cuentan recuerdos propios, un tono que no aparece en las demás marcas."}
 },
 paga:{
- leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026", historia:{handle:"comiendocontriana",v:11659,alcance:10425,seguidoresPct:98.1,likes:69,respuestas:6,compartidos:24,stickers:14,sticker:"@harinapancolombia",perfil:36,nuevos:0,
+ leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026", historia:{handle:"comiendocontriana",fecha:"10 de diciembre de 2026",v:11659,alcance:10425,seguidoresPct:98.1,likes:69,respuestas:6,compartidos:24,stickers:14,sticker:"@harinapancolombia",perfil:36,nuevos:0,
   avances:6630,abandonos:871,siguiente:572,retrocesos:426,
   pais:[["Colombia",75.2],["Estados Unidos",4.1],["Panamá",3.5],["España",2.9],["Venezuela",2.8]],
   edad:[["13-17",2.1],["18-24",14.1],["25-34",52.4],["35-44",23.6],["45-54",5.5],["55-64",1.6],["65+",0.8]]},   // Insights de la historia bonificada de Sebastián Triana (captura de pantalla de Kevin, 24-dic-2026)
