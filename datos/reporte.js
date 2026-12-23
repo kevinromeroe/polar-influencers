@@ -161,7 +161,7 @@ conv:{
 },
 paga:{
  leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026",nombres:{juanessanchezp:"Juanes Sánchez",comiendocontriana:"Sebastián Triana",juliaconsciente_mente:"Juliana Conscientemente",yummy__journey:"Yummy Journey"},
- emv:450,   // valor por interacción de la campaña paga: $450 (Kevin, 23-dic-2026; antes $950)
+ emv:1650,   // valor por interacción de la campaña paga: $1.650, el valor contractual (Kevin, 23-dic-2026; antes $950 y $450)
  publicada:"12 de noviembre de 2026",
  rows:[
   ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:330400,l:8124,c:23,s:6387,g:6607},"","",7425000],
