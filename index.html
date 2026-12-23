@@ -414,6 +414,11 @@ function pagaBody(){
   <div class="kpi"><span>Costo por reproducción</span><b class="num">${cop(a.cpv)}</b><em>Inversión dividida entre reproducciones</em></div>
   <div class="kpi"><span>Costo por interacción</span><b class="num">${cop(a.cpe)}</b><em>Inversión dividida entre interacciones</em></div>
   </section>
+  ${(()=>{const E=D.paga.emv;if(!E)return"";const emv=a.i*E,roi=a.fee?(emv-a.fee)/a.fee:0;return `<section class="kpis k6" aria-label="EMV y ROI de la campaña paga">
+  <div class="kpi"><span>EMV</span><b class="num">${cop(emv)}</b><em>${n(a.i)} interacciones × ${cop(E)}</em></div>
+  <div class="kpi"><span>ROI</span><b class="num">${roi>=0?"+":""}${pct(roi)}</b><em>(EMV − inversión) ÷ inversión</em></div>
+  <div class="kpi"><span>Valor por interacción</span><b class="num">${cop(E)}</b><em>Me gusta, comentarios, compartidos y guardados</em></div>
+  </section>`})()}
   <section class="card"><h3>Cómo reaccionó la gente</h3><p class="lead">Las ${n(a.i)} interacciones, por tipo.</p>${bars(parts.map(([l,v])=>({l,v})),n)}<p class="find"><b>${pct((s("g")+s("s"))/a.i)} de las interacciones son guardados y compartidos:</b> la gente guardó el video ${n(s("g"))} veces y lo compartió ${n(s("s"))} veces.</p></section>
   ${convCard("CP"," de la campaña paga")}
   <section class="card"><h3>Detalle de las publicaciones</h3>${table(PG,true)}<p class="find"><b>Cada reproducción costó ${cop(a.cpv)}</b> y cada interacción, ${cop(a.cpe)}.</p></section>`;

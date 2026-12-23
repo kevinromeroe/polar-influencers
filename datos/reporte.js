@@ -160,7 +160,8 @@ conv:{
   find:"<b>Los reels de Navidad en familia conectan:</b> 42 de los 43 comentarios son positivos, y los de @mariana_ga29 y @milenamateus__, cocinando con sus abuelas, reúnen 29. 8 cuentan recuerdos propios, un tono que no aparece en las demás marcas."}
 },
 paga:{
- leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026",publicada:"12 de noviembre de 2026",
+ leido:"2026-12-23",leidoTexto:"23 de diciembre de 2026",emv:950,   // valor por interacción de la campaña paga: $950 (Kevin, 23-dic-2026)
+ publicada:"12 de noviembre de 2026",
  rows:[
   ["PAN","juanessanchezp","tt","https://www.tiktok.com/@juanessanchezp/video/7707425159447170305",{v:330400,l:8124,c:23,s:6387,g:6607},"","",7425000],
   ["PAN","comiendocontriana","ig","https://www.instagram.com/p/Dgxh53nNTt9/",{v:147490,l:5468,c:39,s:0},"","",6598800],
